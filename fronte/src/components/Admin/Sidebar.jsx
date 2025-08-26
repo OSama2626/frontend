@@ -109,18 +109,18 @@ const Sidebar = () => {
             {open && <span className="text-white group-hover:font-bold">Tableau de Bord</span>}
           </li>
 
-          {/* Dropdowns */}
-          {renderDropdownItem(UserIcon, 'Users', 'users', [
-            <span key="admin-etablissement" onClick={() => navigate('/admin-management')} className="cursor-pointer">Admin</span>,
-            <span key="admin-etablissement" onClick={() => navigate('/admin-etablissement-management')} className="cursor-pointer">Admin Établissement</span>,
-            <span key="inspecteur-etablissement" onClick={() => navigate('/inspecteur-management')} className="cursor-pointer">Inspecteur</span>,
-            <span key="Responsable-KN1" onClick={() => navigate('/kn1-management')} className="cursor-pointer">Responsable KN1</span>,
-            <span key="Responsable-KN2" onClick={() => navigate('/kn2-management')} className="cursor-pointer">Responsable KN2</span>,
-            <span key="Responsable-KN3" onClick={() => navigate('/kn3-management')} className="cursor-pointer">Responsable KN3</span>,
-            <span key="collaborateur" onClick={() => navigate('/collaborateur-management')} className="cursor-pointer">Collaborateur</span>
-          ])}
+          {/* Utilisateurs */}
+          <li
+            className={`flex items-center gap-4 p-2 cursor-pointer ${
+              !open ? 'justify-center' : ''
+            } group hover:bg-blue-800 rounded-md transition-all duration-300 mt-2`}
+            onClick={() => navigate('/user-management')}
+          >
+            <img src={UserIcon} className="group-hover:scale-110" alt="Utilisateurs" />
+            {open && <span className="text-white group-hover:font-bold">Utilisateurs</span>}
+          </li>
 
-{renderDropdownItem(FolderIcon, 'Critères et points de contrôle', 'criteres', [
+          {renderDropdownItem(FolderIcon, 'Critères et points de contrôle', 'criteres', [
   <span key="a-priori" onClick={() => navigate('/controle-a-priori')} className="cursor-pointer">à priori</span>,
   <span key="sur-le-vif" onClick={() => navigate('/controle-sur-vif')} className="cursor-pointer">sur le vif</span>,
   <span key="a-posteriori" onClick={() => navigate('/controle-a-posteriori')} className="cursor-pointer">à posteriori</span>

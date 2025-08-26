@@ -8,6 +8,7 @@ import Kn1Management from './pages/Admin/Kn1Management';
 import Kn2Management from './pages/Admin/Kn2Management';
 import Kn3Management from './pages/Admin/Kn3Management';
 import CollaborateurManagement from './pages/Admin/CollaborateurManagement';
+import UserManagement from './pages/Admin/UserManagement';
 import ControleAPrioriManagement from './pages/Admin/ControleAPrioriManagement';
 import ControleAPrioriDetail from './pages/Admin/ControleAPrioriDetail';
 import ProcedureManagement from './pages/Admin/ProcedureManagement';
@@ -55,6 +56,7 @@ function App() {
         <Route path="/kn2-management" element={<Kn2Management />} />
         <Route path="/kn3-management" element={<Kn3Management />} />
         <Route path="/collaborateur-management" element={<CollaborateurManagement />} />
+        <Route path="/user-management" element={<UserManagement />} />
         <Route path="/controle-a-priori" element={<ControleAPrioriManagement />} />
         <Route path="/controle-a-priori/:id" element={<ControleAPrioriDetail />} />
         <Route path="/procedure-management" element={<ProcedureManagement />} />

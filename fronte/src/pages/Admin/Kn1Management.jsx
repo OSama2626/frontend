@@ -1,5 +1,5 @@
-import React, { useState, useMemo } from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useState, useMemo, useEffect } from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
 import Sidebar from '../../components/Admin/Sidebar';
 import Navbar from '../../components/Navbar';
 import { Edit2, Trash2, Eye, EyeOff } from 'lucide-react';
@@ -201,6 +201,22 @@ const openEditModal = (responsible) => {
     console.log('Edited responsible data:', formData);
     closeEditModal();
   };
+
+  const location = useLocation();
+
+  useEffect(() => {
+    if (location.state) {
+      const { userId, action } = location.state;
+      const user = staticKN1Responsibles.find(u => u.id === userId);
+      if (user) {
+        if (action === 'edit') {
+          openEditModal(user);
+        } else if (action === 'delete') {
+          openDeleteModal(user);
+        }
+      }
+    }
+  }, [location.state]);
 
   return (
     <div className="flex w-full h-screen bg-gray-100">

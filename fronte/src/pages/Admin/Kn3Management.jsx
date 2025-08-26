@@ -1,5 +1,5 @@
-import React, { useState, useMemo } from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useState, useMemo, useEffect } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import Sidebar from '../../components/Admin/Sidebar';
 import Navbar from '../../components/Navbar';
 import { Edit2, Trash2, Eye, EyeOff } from 'lucide-react';
@@ -42,8 +42,9 @@ const staticKN1Responsibles = [
 
 const PAGE_SIZE = 5;
 
-const KN2Management = () => {
+const KN3Management = () => {
   const navigate = useNavigate();
+  const location = useLocation();
   const [currentPage, setCurrentPage] = useState(1);
   const [filterName, setFilterName] = useState('');
   const [filterEmployeeNumber, setFilterEmployeeNumber] = useState('');
@@ -54,8 +55,25 @@ const KN2Management = () => {
   const [showAddModal, setShowAddModal] = useState(false);
   const [showEditModal, setShowEditModal] = useState(false);
   const [responsibleToEdit, setResponsibleToEdit] = useState(null);
+  const [showViewModal, setShowViewModal] = useState(false);
+  const [responsibleToView, setResponsibleToView] = useState(null);
   const [imagePreview, setImagePreview] = useState(null);
   const [showPassword, setShowPassword] = useState(false);
+
+  useEffect(() => {
+    if (location.state?.userId) {
+      const user = staticKN1Responsibles.find(u => u.id === location.state.userId);
+      if (user) {
+        if (location.state.action === 'edit') {
+          openEditModal(user);
+        } else if (location.state.action === 'delete') {
+          openDeleteModal(user);
+        } else if (location.state.action === 'view') {
+          openViewModal(user);
+        }
+      }
+    }
+  }, [location.state]);
 
   const [formData, setFormData] = useState({
     firstName: '',
@@ -117,6 +135,16 @@ const KN2Management = () => {
   const closeDeleteModal = () => {
     setResponsibleToDelete(null);
     setShowDeleteModal(false);
+  };
+
+  const openViewModal = (responsible) => {
+    setResponsibleToView(responsible);
+    setShowViewModal(true);
+  };
+
+  const closeViewModal = () => {
+    setResponsibleToView(null);
+    setShowViewModal(false);
   };
 
   const confirmDelete = () => {
@@ -272,6 +300,9 @@ const openEditModal = (responsible) => {
                     <td className="px-6 py-4">{responsible.function}</td>
                     <td className="px-6 py-4">{responsible.establishment}</td>
                     <td className="px-6 py-4 flex gap-3">
+                      <button onClick={() => openViewModal(responsible)} className="text-gray-600 hover:text-gray-800">
+                        <Eye size={18} />
+                      </button>
                       <button onClick={() => openEditModal(responsible)} className="text-blue-600 hover:text-blue-800">
                         <Edit2 size={18} />
                       </button>
@@ -455,7 +486,7 @@ const openEditModal = (responsible) => {
 {showEditModal && (
   <div className="fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center z-50">
     <div className="bg-white rounded-lg p-6 w-full max-w-md">
-      <h2 className="text-xl font-bold mb-4">Modifier Responsable KN1</h2>
+      <h2 className="text-xl font-bold mb-4">Modifier Responsable KN3</h2>
       <form onSubmit={handleEditSubmit} className="space-y-4">
         <div>
           <label className="block mb-1 font-medium">Photo de profil</label>
@@ -591,6 +622,53 @@ const openEditModal = (responsible) => {
     </div>
   </div>
 )}
+
+{/* Modal Vue */}
+{showViewModal && responsibleToView && (
+<div className="fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center z-50">
+  <div className="bg-white rounded-lg p-6 w-full max-w-md">
+    <h2 className="text-xl font-bold mb-4">Détails du Responsable KN3</h2>
+    <div className="space-y-4">
+        <div className="flex justify-center">
+            <img src={responsibleToView.profilePhoto} alt="Profile" className="w-32 h-32 rounded-full" />
+        </div>
+      <div>
+        <label className="block mb-1 font-medium">Prénom</label>
+        <p className="w-full px-3 py-2 bg-gray-100 rounded">{responsibleToView.firstName}</p>
+      </div>
+      <div>
+        <label className="block mb-1 font-medium">Nom</label>
+        <p className="w-full px-3 py-2 bg-gray-100 rounded">{responsibleToView.lastName}</p>
+      </div>
+      <div>
+        <label className="block mb-1 font-medium">Matricule</label>
+        <p className="w-full px-3 py-2 bg-gray-100 rounded">{responsibleToView.employeeNumber}</p>
+      </div>
+      <div>
+        <label className="block mb-1 font-medium">Email</label>
+        <p className="w-full px-3 py-2 bg-gray-100 rounded">{responsibleToView.email}</p>
+      </div>
+      <div>
+        <label className="block mb-1 font-medium">Fonction</label>
+        <p className="w-full px-3 py-2 bg-gray-100 rounded">{responsibleToView.function}</p>
+      </div>
+      <div>
+        <label className="block mb-1 font-medium">Etablissement</label>
+        <p className="w-full px-3 py-2 bg-gray-100 rounded">{responsibleToView.establishment}</p>
+      </div>
+      <div className="flex justify-end gap-3 pt-4">
+        <button
+          type="button"
+          onClick={closeViewModal}
+          className="px-4 py-2 bg-gray-300 rounded hover:bg-gray-400"
+        >
+          Fermer
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+)}
           {/* Modal Suppression */}
           {showDeleteModal && (
             <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
@@ -623,4 +701,4 @@ const openEditModal = (responsible) => {
   );
 };
 
-export default KN2Management;
+export default KN3Management;
